@@ -1,0 +1,186 @@
+:root {
+    --primary: #e67e22;
+    --dark: #2c3e50;
+    --light: #f4f4f4;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background-color: var(--light);
+}
+
+header {
+    background-color: var(--primary);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.container { padding: 1rem; max-width: 500px; margin: auto; }
+
+.btn-categoria {
+    background: white; border: 2px solid var(--primary);
+    border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem;
+    width: 100%; display: flex; justify-content: space-between;
+    font-size: 1.2rem; font-weight: bold; cursor: pointer;
+}
+
+.producto-card {
+    background: white; padding: 1rem; border-radius: 10px;
+    margin-bottom: 1rem; border-left: 5px solid var(--primary);
+}
+
+.btn-llamar {
+    display: block; background: var(--primary); color: white;
+    text-decoration: none; text-align: center; padding: 1rem;
+    border-radius: 8px; margin-top: 1rem;
+}
+
+.hidden { display: none; }
+
+/* Nuevo diseño de la barra de navegación superior */
+.nav-header {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 10px 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.btn-regresar {
+    background: #f0f0f0;
+    border: none;
+    color: var(--dark);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-regresar:hover {
+    background: #e0e0e0;
+}
+
+.btn-regresar:active {
+    transform: scale(0.95);
+}
+
+/* El título de la categoría al lado del botón */
+#titulo-categoria {
+    margin: 0;
+    margin-left: 15px;
+    font-size: 1.1rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Animación de aparición suave */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px); /* Viene un poco desde abajo */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Aplicamos la animación a los contenedores principales */
+#vista-detalle, .producto-card {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Opcional: un ligero retraso para las tarjetas de producto 
+   para que se vea un efecto de cascada */
+.producto-card:nth-child(1) { animation-delay: 0.1s; }
+.producto-card:nth-child(2) { animation-delay: 0.2s; }
+.producto-card:nth-child(3) { animation-delay: 0.3s; }
+
+/* Aplicamos la animación a ambos contenedores principales */
+#vista-categorias, #vista-detalle, .producto-card {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Opcional: Para que las categorías también tengan un efecto de cascada */
+.btn-categoria:nth-child(1) { animation-delay: 0.05s; }
+.btn-categoria:nth-child(2) { animation-delay: 0.1s; }
+.btn-categoria:nth-child(3) { animation-delay: 0.15s; }
+.btn-categoria:nth-child(4) { animation-delay: 0.2s; }
+.btn-categoria:nth-child(5) { animation-delay: 0.25s; }
+
+.contacto-fijo {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #000000; /* Negro como el menú original */
+    color: #e67e22;    /* Amarillo como el menú original */
+    padding: 12px 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+    z-index: 1000; /* Asegura que esté por encima de todo */
+    animation: fadeIn 0.5s ease-in;
+}
+
+.contacto-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+}
+
+.btn-tel-fijo {
+    color: #000;
+    background: #e67e22;
+    text-decoration: none;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* IMPORTANTE: Agregar un margen al final del contenedor principal 
+   para que el footer fijo no tape el último producto */
+.container {
+    padding-bottom: 80px; 
+}
+
+.btn-flotante-circular {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background-color: #000000; /* Fondo negro */
+    color: #e67e22;           /* Icono amarillo */
+    border: 2px solid #e67e22; /* Borde amarillo para resaltar */
+    border-radius: 50%;       /* Esto lo hace círculo perfecto */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.btn-flotante-circular:active {
+    transform: scale(0.9); /* Efecto de pulsación al tocarlo */
+}
+
+/* Clase para ocultar (ya deberías tenerla, pero por si acaso) */
+.hidden {
+    display: none !important;
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - El Tronco</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>串 El Tronco 🍔</h1>
+        <p>Calidad en cada bocado</p>
+    </header>
+
+    <div class="container">
+        <div id="vista-categorias">
+            <h3>Selecciona una categoría:</h3>
+            <button class="btn-categoria" onclick="mostrarDetalle('hamburguesas')">🍔 Hamburguesas
+                <span>➡️</span></button>
+            <button class="btn-categoria" onclick="mostrarDetalle('hotdogs')">🌭 Hot Dogs <span>➡️</span></button>
+            <button class="btn-categoria" onclick="mostrarDetalle('salchipapas')">🍟 Salchipapas
+                <span>➡️</span></button>
+            <button class="btn-categoria" onclick="mostrarDetalle('bebidas')">🥤 Bebidas <span>➡️</span></button>
+            <button class="btn-categoria" onclick="mostrarDetalle('otros')">➕ Otros / Extras <span>➡️</span></button>
+        </div>
+
+        <div id="vista-detalle" class="hidden">
+
+            <div class="nav-header">
+                <button class="btn-regresar" onclick="mostrarCategorias()">
+                    <span>⬅️</span> Regresar
+                </button>
+                <h2 id="titulo-categoria"></h2>
+            </div>
+
+            <div id="lista-productos">
+            </div>
+        </div>
+        <div id="footer-contacto" class="contacto-fijo">
+            <div class="contacto-info">
+                <span>📍 Calle 9 y Torocahui</span><br>
+                <a href="tel:+526871990088" id="footer-contacto" class="btn-flotante-circular">
+                    📞
+                </a>
+                <a href="https://wa.me/526871990088" id="footer-contacto" class="btn-flotante-circular">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="30"
+                        alt="WhatsApp">
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
