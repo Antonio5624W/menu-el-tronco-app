@@ -17,29 +17,119 @@ header {
     text-align: center;
 }
 
-.container { padding: 1rem; max-width: 500px; margin: auto; }
+.container { 
+    padding: 1rem; 
+    max-width: 500px; 
+    margin: auto; 
+    padding-bottom: 100px; /* Margen amplio para que los botones flotantes no tapen contenido */
+}
 
 .btn-categoria {
-    background: white; border: 2px solid var(--primary);
-    border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem;
-    width: 100%; display: flex; justify-content: space-between;
-    font-size: 1.2rem; font-weight: bold; cursor: pointer;
+    background: white; 
+    border: 2px solid var(--primary);
+    border-radius: 12px; 
+    padding: 1.5rem; 
+    margin-bottom: 1rem;
+    width: 100%; 
+    display: flex; 
+    justify-content: space-between;
+    font-size: 1.2rem; 
+    font-weight: bold; 
+    cursor: pointer;
 }
 
 .producto-card {
-    background: white; padding: 1rem; border-radius: 10px;
-    margin-bottom: 1rem; border-left: 5px solid var(--primary);
+    background: white; 
+    padding: 1rem; 
+    border-radius: 10px;
+    margin-bottom: 1rem; 
+    border-left: 5px solid var(--primary);
 }
 
 .btn-llamar {
-    display: block; background: var(--primary); color: white;
-    text-decoration: none; text-align: center; padding: 1rem;
-    border-radius: 8px; margin-top: 1rem;
+    display: block; 
+    background: var(--primary); 
+    color: white;
+    text-decoration: none; 
+    text-align: center; 
+    padding: 1rem;
+    border-radius: 8px; 
+    margin-top: 1rem;
 }
 
-.hidden { display: none; }
+/* --- NUEVOS COMPONENTES DEL CARRITO Y PAPAS --- */
 
-/* Nuevo diseño de la barra de navegación superior */
+/* Contenedor elegante para la casilla de papas fritas extra */
+.papas-option {
+    background-color: #fff9e6;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+    border: 1px dashed var(--primary);
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+}
+
+.papas-option input[type="checkbox"] {
+    margin-right: 8px;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* Botón interactivo para agregar cada platillo al carrito */
+.btn-agregar {
+    width: 100%;
+    background-color: var(--dark);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-agregar:active {
+    background-color: var(--primary);
+    transform: scale(0.98);
+}
+
+/* Botón flotante verde de WhatsApp para enviar la orden completa */
+.btn-flotante-carrito {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #25D366; /* Verde oficial de WhatsApp */
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1rem;
+    border: none;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    z-index: 2000;
+    cursor: pointer;
+    white-space: nowrap;
+    animation: fadeIn 0.4s ease-out;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-flotante-carrito:active {
+    transform: translateX(-50%) scale(0.95);
+    background-color: #1ebd59;
+}
+
+/* --- BARRA DE NAVEGACIÓN SUPERIOR --- */
+
 .nav-header {
     display: flex;
     align-items: center;
@@ -73,7 +163,6 @@ header {
     transform: scale(0.95);
 }
 
-/* El título de la categoría al lado del botón */
 #titulo-categoria {
     margin: 0;
     margin-left: 15px;
@@ -83,11 +172,12 @@ header {
     letter-spacing: 1px;
 }
 
-/* Animación de aparición suave */
+/* --- ANIMACIONES --- */
+
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(10px); /* Viene un poco desde abajo */
+        transform: translateY(10px);
     }
     to {
         opacity: 1;
@@ -95,39 +185,32 @@ header {
     }
 }
 
-/* Aplicamos la animación a los contenedores principales */
-#vista-detalle, .producto-card {
-    animation: fadeIn 0.4s ease-out forwards;
-}
-
-/* Opcional: un ligero retraso para las tarjetas de producto 
-   para que se vea un efecto de cascada */
-.producto-card:nth-child(1) { animation-delay: 0.1s; }
-.producto-card:nth-child(2) { animation-delay: 0.2s; }
-.producto-card:nth-child(3) { animation-delay: 0.3s; }
-
-/* Aplicamos la animación a ambos contenedores principales */
 #vista-categorias, #vista-detalle, .producto-card {
     animation: fadeIn 0.4s ease-out forwards;
 }
 
-/* Opcional: Para que las categorías también tengan un efecto de cascada */
 .btn-categoria:nth-child(1) { animation-delay: 0.05s; }
 .btn-categoria:nth-child(2) { animation-delay: 0.1s; }
 .btn-categoria:nth-child(3) { animation-delay: 0.15s; }
 .btn-categoria:nth-child(4) { animation-delay: 0.2s; }
 .btn-categoria:nth-child(5) { animation-delay: 0.25s; }
 
+.producto-card:nth-child(1) { animation-delay: 0.1s; }
+.producto-card:nth-child(2) { animation-delay: 0.2s; }
+.producto-card:nth-child(3) { animation-delay: 0.3s; }
+
+/* --- FOOTER Y BOTONES SECUNDARIOS --- */
+
 .contacto-fijo {
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
-    background: #000000; /* Negro como el menú original */
-    color: #e67e22;    /* Amarillo como el menú original */
+    background: #000000;
+    color: var(--primary);
     padding: 12px 0;
     box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
-    z-index: 1000; /* Asegura que esté por encima de todo */
+    z-index: 1000;
     animation: fadeIn 0.5s ease-in;
 }
 
@@ -141,18 +224,12 @@ header {
 
 .btn-tel-fijo {
     color: #000;
-    background: #e67e22;
+    background: var(--primary);
     text-decoration: none;
     padding: 5px 15px;
     border-radius: 20px;
     font-weight: bold;
     font-size: 0.9rem;
-}
-
-/* IMPORTANTE: Agregar un margen al final del contenedor principal 
-   para que el footer fijo no tape el último producto */
-.container {
-    padding-bottom: 80px; 
 }
 
 .btn-flotante-circular {
@@ -161,10 +238,10 @@ header {
     right: 25px;
     width: 60px;
     height: 60px;
-    background-color: #000000; /* Fondo negro */
-    color: #e67e22;           /* Icono amarillo */
-    border: 2px solid #e67e22; /* Borde amarillo para resaltar */
-    border-radius: 50%;       /* Esto lo hace círculo perfecto */
+    background-color: #000000;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -177,10 +254,169 @@ header {
 }
 
 .btn-flotante-circular:active {
-    transform: scale(0.9); /* Efecto de pulsación al tocarlo */
+    transform: scale(0.9);
 }
 
-/* Clase para ocultar (ya deberías tenerla, pero por si acaso) */
+/* Regla universal para ocultar elementos */
 .hidden {
     display: none !important;
+}
+
+/* Ventana Modal */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    position: relative;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--dark);
+}
+
+.modal-sub {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.lista-ingredientes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.ingrediente-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    background: #f9f9f9;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.ingrediente-item input {
+    transform: scale(1.2);
+}
+
+.btn-confirmar-modal {
+    width: 100%;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Corrección de usabilidad para checkboxes de ingredientes */
+.ingrediente-item {
+    cursor: pointer;
+    user-select: none; /* Evita que el texto se seleccione al dar taps rápidos */
+}
+
+/* Scrollбар personalizado para la lista de ingredientes dentro del modal */
+.lista-ingredientes::-webkit-scrollbar {
+    width: 6px;
+}
+
+.lista-ingredientes::-webkit-scrollbar-thumb {
+    background-color: var(--primary);
+    border-radius: 4px;
+}
+
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    color: var(--dark);
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+
+/* Cuadro del resumen del pedido */
+.resumen-pedido-box {
+    background: #fdfdfd;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
+    max-height: 150px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+/* Botón discreto para vaciar todo el carrito */
+.btn-vaciar {
+    background: transparent;
+    color: #c0392b;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Acciones inferiores del modal (Confirmar / Cancelar) */
+.acciones-checkout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-cancelar {
+    width: 100%;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.btn-cancelar:active {
+    transform: scale(0.98);
 }

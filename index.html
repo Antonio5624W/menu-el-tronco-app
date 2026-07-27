@@ -16,19 +16,18 @@
     </header>
 
     <div class="container">
+        <!-- VISTA DE CATEGORÍAS PRINCIPALES -->
         <div id="vista-categorias">
             <h3>Selecciona una categoría:</h3>
-            <button class="btn-categoria" onclick="mostrarDetalle('hamburguesas')">🍔 Hamburguesas
-                <span>➡️</span></button>
+            <button class="btn-categoria" onclick="mostrarDetalle('hamburguesas')">🍔 Hamburguesas <span>➡️</span></button>
             <button class="btn-categoria" onclick="mostrarDetalle('hotdogs')">🌭 Hot Dogs <span>➡️</span></button>
-            <button class="btn-categoria" onclick="mostrarDetalle('salchipapas')">🍟 Salchipapas
-                <span>➡️</span></button>
+            <button class="btn-categoria" onclick="mostrarDetalle('salchipapas')">🍟 Salchipapas <span>➡️</span></button>
             <button class="btn-categoria" onclick="mostrarDetalle('bebidas')">🥤 Bebidas <span>➡️</span></button>
             <button class="btn-categoria" onclick="mostrarDetalle('otros')">➕ Otros / Extras <span>➡️</span></button>
         </div>
 
+        <!-- VISTA DE DETALLE DE PRODUCTOS -->
         <div id="vista-detalle" class="hidden">
-
             <div class="nav-header">
                 <button class="btn-regresar" onclick="mostrarCategorias()">
                     <span>⬅️</span> Regresar
@@ -37,23 +36,106 @@
             </div>
 
             <div id="lista-productos">
+                <!-- Se llena dinámicamente desde JS -->
             </div>
         </div>
+
+        <!-- FOOTER DE CONTACTO FIJO (En vista principal) -->
         <div id="footer-contacto" class="contacto-fijo">
             <div class="contacto-info">
-                <span>📍 Calle 9 y Torocahui</span><br>
-                <a href="tel:+526871990088" id="footer-contacto" class="btn-flotante-circular">
-                    📞
-                </a>
-                <a href="https://wa.me/526871990088" id="footer-contacto" class="btn-flotante-circular">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="30"
-                        alt="WhatsApp">
-                </a>
-
+                <span>📍 Calle 6 y sinaloita</span>
+                <div style="display: flex; gap: 15px; margin-top: 5px;">
+                    <a href="tel:+526871990088" class="btn-tel-fijo">📞 Llamar</a>
+                    <a href="https://wa.me/526871990088" target="_blank" class="btn-tel-fijo" style="background-color: #25D366; color: white;">💬 WhatsApp</a>
+                </div>
             </div>
         </div>
     </div>
 
+    <!-- BOTÓN FLOTANTE CARRITO / CHECKOUT -->
+    <button id="btn-enviar-pedido" class="btn-flotante-carrito hidden" onclick="abrirModalCheckout()">
+        🛒 Finalizar Pedido (<span id="cant-items">0</span>)
+    </button>
+
+    <!-- MODAL 1: Personalizar Producto -->
+    <div id="modal-personalizar" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarModal('modal-personalizar')">&times;</span>
+            <h3 id="modal-titulo-producto">Personaliza tu pedido</h3>
+            <p class="modal-sub">Desmarca los ingredientes que NO deseas:</p>
+            <div id="modal-opcion-papas-container"></div>
+            <div id="modal-lista-ingredientes" class="lista-ingredientes"></div>
+            <button id="btn-confirmar-agregar" class="btn-confirmar-modal">Confirmar y Agregar al Pedido</button>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Resumen, Datos de Entrega y Confirmación / Checkout -->
+    <div id="modal-checkout" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarModal('modal-checkout')">&times;</span>
+            <h3>🛒 Resumen y Confirmación</h3>
+            <p class="modal-sub">Revisa tu lista de productos antes de enviar:</p>
+
+            <!-- Resumen dinámico del pedido -->
+            <div id="resumen-carrito" class="resumen-pedido-box">
+                <!-- Se llena dinámicamente desde JS -->
+            </div>
+
+            <div style="text-align: right; margin-bottom: 10px;">
+                <button onclick="vaciarCarrito()" class="btn-vaciar">🗑️ Vaciar Carrito</button>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+
+            <h3>📍 Datos para la Entrega</h3>
+            <p class="modal-sub">Ingresa tus datos para llevarte el pedido:</p>
+
+            <div class="form-group">
+                <label for="cliente-nombre">Nombre completo *</label>
+                <input type="text" id="cliente-nombre" placeholder="Ej. Antonio Salazar" required>
+            </div>
+
+            <div class="form-group">
+                <label for="tipo-entrega">Tipo de entrega</label>
+                <select id="tipo-entrega" onchange="evaluarTipoEntrega()">
+                    <option value="domicilio">🛵 Entrega a Domicilio</option>
+                    <option value="sucursal">🏃 Pasaré a recoger a sucursal</option>
+                </select>
+            </div>
+
+            <div id="sec-domicilio">
+                <div class="form-group">
+                    <label for="cliente-direccion">Calle, Número y Colonia *</label>
+                    <input type="text" id="cliente-direccion" placeholder="Ej. Calle 9 #123, Col. Centro">
+                </div>
+
+                <div class="form-group">
+                    <label for="cliente-referencia">Referencias / Entre calles</label>
+                    <input type="text" id="cliente-referencia" placeholder="Ej. Portón blanco, frente al parque">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="metodo-pago">Método de pago</label>
+                <select id="metodo-pago">
+                    <option value="Efectivo">💵 Efectivo</option>
+                    <option value="Transferencia">📱 Transferencia bancaria</option>
+                </select>
+            </div>
+
+            <!-- Botones de Acción: Confirmar / Cancelar -->
+            <div class="acciones-checkout">
+                <button class="btn-confirmar-modal" style="background-color: #25D366;" onclick="enviarPedidoWhatsApp()">
+                    🚀 Confirmar y Enviar Pedido
+                </button>
+                <button class="btn-cancelar" onclick="cerrarModal('modal-checkout')">
+                    ❌ Seguir pidiendo / Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT PRINCIPAL -->
     <script src="js/main.js"></script>
 </body>
 
